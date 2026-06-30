@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsVault Presentation</title>
+  <style>
+    :root {
+      --page: #111923;
+      --slide: #17212d;
+      --slide-soft: #1b2633;
+      --panel: #202d3a;
+      --panel-2: #243140;
+      --line: rgba(255, 255, 255, 0.14);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --text: #f4f7fb;
+      --body: #cdd6e3;
+      --muted: #98a6b7;
+      --teal: #2dd4bf;
+      --amber: #f59e0b;
+      --coral: #fb7185;
+      --violet: #8b5cf6;
+      --green: #34d399;
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.44);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      overflow: hidden;
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(45, 212, 191, 0.17), transparent 30%),
+        radial-gradient(circle at 86% 18%, rgba(139, 92, 246, 0.16), transparent 31%),
+        linear-gradient(135deg, #121b25 0%, #151f2b 48%, #101720 100%);
+    }
+
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide {
+      display: none;
+      width: min(100vw - 36px, 177.777vh - 36px);
+      height: min(56.25vw - 20px, 100vh - 34px);
+      aspect-ratio: 16 / 9;
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      padding: 56px 70px 68px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(36, 49, 64, 0.62), rgba(23, 33, 45, 0.96)),
+        var(--slide);
+      box-shadow: var(--shadow);
+    }
+    .slide.active { display: block; }
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: auto -90px -120px auto;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.13), transparent 64%);
+      pointer-events: none;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(70px, 7.6vw, 126px); line-height: 0.94; letter-spacing: -0.055em; }
+    h2 { font-size: clamp(39px, 4.15vw, 64px); line-height: 1.02; letter-spacing: -0.04em; max-width: 940px; }
+    h3 { font-size: 22px; line-height: 1.15; }
+    p { color: var(--body); font-size: 22px; line-height: 1.38; }
+    .small { color: var(--muted); font-size: 16px; line-height: 1.42; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #b8c4d4;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .eyebrow img { width: 38px; height: 38px; }
+    .lead { margin-top: 18px; max-width: 860px; font-size: 25px; color: #dfe7f1; }
+    .subhead { margin-top: 16px; max-width: 860px; }
+
+    .two {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 38px;
+      align-items: center;
+      height: 100%;
+    }
+    .top-mid-bottom {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+      height: 100%;
+    }
+    .grid { display: grid; gap: 18px; }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .four { grid-template-columns: repeat(4, 1fr); }
+    .five { grid-template-columns: repeat(5, 1fr); }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(36, 49, 64, .96), rgba(29, 39, 51, .94));
+      box-shadow: 0 18px 42px rgba(0,0,0,.22);
+    }
+    .benefit {
+      min-height: 122px;
+      display: grid;
+      align-content: start;
+      gap: 9px;
+    }
+    .benefit h3 { color: var(--text); }
+    .benefit p { font-size: 16px; color: var(--muted); }
+    .metric {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      min-height: 112px;
+    }
+    .icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: #0b141b;
+      background: var(--teal);
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 0 34px rgba(45, 212, 191, .28);
+    }
+    .icon.amber { background: var(--amber); }
+    .icon.coral { background: var(--coral); }
+    .icon.violet { background: var(--violet); color: #fff; }
+
+    .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .badge, .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.055);
+      padding: 8px 12px;
+      color: #e8eef6;
+      font-size: 14px;
+      font-weight: 850;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .tag.teal { color: var(--teal); border-color: rgba(45,212,191,.40); background: rgba(45,212,191,.11); }
+    .tag.amber { color: var(--amber); border-color: rgba(245,158,11,.38); background: rgba(245,158,11,.11); }
+    .tag.coral { color: var(--coral); border-color: rgba(251,113,133,.38); background: rgba(251,113,133,.11); }
+    .tag.violet { color: #c4b5fd; border-color: rgba(139,92,246,.42); background: rgba(139,92,246,.13); }
+
+    .screen-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 30px;
+      padding: 13px;
+      background:
+        linear-gradient(135deg, rgba(45,212,191,.28), rgba(139,92,246,.19)),
+        rgba(255,255,255,.045);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow);
+    }
+    .screen-card::before {
+      content: "";
+      position: absolute;
+      inset: -22px;
+      z-index: -1;
+      border-radius: 42px;
+      background: radial-gradient(circle at 35% 25%, rgba(45,212,191,.17), transparent 50%);
+      pointer-events: none;
+    }
+    .browser-bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 18px 18px 9px 9px;
+      background: rgba(16, 24, 34, .94);
+      border: 1px solid rgba(255,255,255,.08);
+      border-bottom: none;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); opacity: .75; }
+    .dot:nth-child(2) { background: var(--amber); }
+    .dot:nth-child(3) { background: var(--coral); }
+    .caption { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .shot {
+      display: block;
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      object-position: top left;
+      border-radius: 10px 10px 20px 20px;
+      border: 1px solid rgba(255,255,255,.14);
+      filter: brightness(1.08) contrast(1.05);
+      background: #111827;
+    }
+    .shot.tall { height: 520px; }
+    .shot.short { height: 280px; }
+    .shot.mid { height: 350px; }
+    .shot.right { object-position: top right; }
+    .shot.center { object-position: top center; }
+    .screen-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .module-map {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-content: center;
+      height: 100%;
+    }
+    .module {
+      min-height: 108px;
+      border-radius: 22px;
+      padding: 20px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid var(--line);
+    }
+    .module strong { display: block; font-size: 21px; margin-bottom: 7px; }
+    .arrow {
+      display: grid;
+      place-items: center;
+      color: var(--teal);
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .closing-card {
+      min-height: 150px;
+      display: grid;
+      align-content: space-between;
+    }
+    .closing-card h3 { font-size: 25px; }
+
+    .nav {
+      position: fixed;
+      right: 24px;
+      bottom: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      background: rgba(15, 22, 31, .58);
+      backdrop-filter: blur(12px);
+      opacity: .52;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .page-nav {
+      position: fixed;
+      left: 24px;
+      top: 20px;
+      z-index: 30;
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(15,22,31,.58);
+      backdrop-filter: blur(12px);
+      opacity: .72;
+    }
+    .page-nav a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .nav:hover { opacity: 1; transform: translateY(-2px); }
+    .nav button {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .counter { min-width: 56px; color: #c7d2df; font-size: 13px; font-weight: 800; text-align: center; }
+    .progress {
+      position: fixed;
+      left: 24px;
+      right: 24px;
+      bottom: 8px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      overflow: hidden;
+      z-index: 25;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--violet));
+      transition: width .2s ease;
+    }
+    .footer-contact {
+      position: absolute;
+      left: 70px;
+      bottom: 44px;
+      color: var(--muted);
+      font-size: 17px;
+      z-index: 2;
+    }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .deck { height: auto; }
+      .slide {
+        display: block;
+        position: relative;
+        inset: auto;
+        transform: none;
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 34px 24px 92px;
+      }
+      .two, .three, .four, .five, .module-map { grid-template-columns: 1fr; }
+      .shot, .shot.tall, .shot.mid, .shot.short { height: auto; }
+      .nav { right: 14px; bottom: 18px; }
+    }
+
+    @media print {
+      body { overflow: visible; background: #fff; }
+      .deck { height: auto; }
+      .slide {
+        display: block !important;
+        position: relative;
+        inset: auto;
+        transform: none;
+        width: 100vw;
+        height: 56.25vw;
+        page-break-after: always;
+        box-shadow: none;
+      }
+      .nav, .progress, .page-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="page-nav" aria-label="Site navigation">
+    <a href="index.html">Home</a>
+    <a href="animated.html">90-second overview</a>
+  </nav>
+  <main class="deck" id="deck">
+    <section class="slide active">
+      <div class="two">
+        <div>
+          <div class="eyebrow"><img src="assets/opsvault_logo.svg" alt=""> Warehouse compliance tracker</div>
+          <h1>OpsVault</h1>
+          <p class="lead">Warehouse compliance records, without spreadsheet chaos.</p>
+          <p class="subhead">Track SOPs, training, tasks, incidents, evidence, alerts, backups, and audit history in one local-only Windows app.</p>
+          <div class="badges">
+            <span class="tag teal">Local-only</span>
+            <span class="tag amber">Evidence-ready</span>
+            <span class="tag violet">Audit-friendly</span>
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Operations Dashboard</span></div>
+          <img class="shot tall" src="screenshots/dashboard.png" alt="OpsVault dashboard screenshot">
+          <div class="screen-tags">
+            <span class="tag teal">Active alerts</span>
+            <span class="tag amber">SOP reviews</span>
+            <span class="tag coral">Open incidents</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="top-mid-bottom">
+        <div>
+          <div class="eyebrow">The everyday problem</div>
+          <h2>Scattered records waste time.</h2>
+          <p class="lead">When records are scattered, every check takes longer than it should.</p>
+        </div>
+        <div class="grid four">
+          <div class="card metric"><div class="icon">TR</div><div><h3>Training dates in spreadsheets</h3><p class="small">Supervisors spend time checking columns instead of closing gaps.</p></div></div>
+          <div class="card metric"><div class="icon amber">SO</div><div><h3>SOPs buried in folders</h3><p class="small">Current versions and review dates are hard to prove quickly.</p></div></div>
+          <div class="card metric"><div class="icon violet">EV</div><div><h3>Evidence stuck in emails or phones</h3><p class="small">Photos, notes, and documents drift away from the record.</p></div></div>
+          <div class="card metric"><div class="icon coral">IR</div><div><h3>Incidents rebuilt manually</h3><p class="small">Reports take longer when details and evidence are gathered later.</p></div></div>
+        </div>
+        <div class="grid three">
+          <div class="card benefit"><h3>Save admin time</h3><p>Find records without rebuilding spreadsheets.</p></div>
+          <div class="card benefit"><h3>Reduce missed actions</h3><p>Make overdue work and expiring items visible sooner.</p></div>
+          <div class="card benefit"><h3>Prepare faster</h3><p>Build reports from work already recorded.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="top-mid-bottom">
+        <div>
+          <div class="eyebrow">What OpsVault does</div>
+          <h2>One practical workspace for warehouse compliance activity.</h2>
+          <p class="lead">Bring people, requirements, SOPs, tasks, incidents, evidence, alerts, exports, and backups into one daily workspace.</p>
+        </div>
+        <div class="module-map">
+          <div class="module"><span class="tag teal">People</span><strong>Employees</strong><p class="small">Roles, departments, certificates, and notes.</p></div>
+          <div class="arrow">→</div>
+          <div class="module"><span class="tag teal">Rules</span><strong>Requirements</strong><p class="small">Role-based training and SOP needs.</p></div>
+          <div class="module"><span class="tag amber">Visibility</span><strong>Training Matrix</strong><p class="small">Current, missing, expired, and expiring items.</p></div>
+          <div class="arrow">→</div>
+          <div class="module"><span class="tag violet">Documents</span><strong>SOP Library</strong><p class="small">Versions, review dates, attachments, and coverage.</p></div>
+          <div class="module"><span class="tag coral">Follow-up</span><strong>Tasks & Incidents</strong><p class="small">Due dates, corrective actions, and evidence.</p></div>
+          <div class="arrow">→</div>
+          <div class="module"><span class="tag teal">Output</span><strong>Alerts, Exports & Backups</strong><p class="small">Reports and local records when needed.</p></div>
+        </div>
+        <div class="grid three">
+          <div class="card benefit"><h3>Simple setup</h3><p>Designed for small warehouse teams, not a long rollout.</p></div>
+          <div class="card benefit"><h3>One record trail</h3><p>Evidence stays attached to the thing it supports.</p></div>
+          <div class="card benefit"><h3>Local control</h3><p>No cloud account or server setup required.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="two">
+        <div>
+          <div class="eyebrow">Dashboard visibility</div>
+          <h2>See what needs attention first.</h2>
+          <p class="subhead">OpsVault brings overdue tasks, expiring training, SOP reviews, and open incidents into one dashboard.</p>
+          <div class="grid three" style="margin-top:24px">
+            <div class="card benefit"><h3>Spot issues faster</h3><p>Supervisors can see what needs attention quickly.</p></div>
+            <div class="card benefit"><h3>Reduce missed actions</h3><p>Overdue tasks, reviews, and expiries are visible before they become surprises.</p></div>
+            <div class="card benefit"><h3>Prioritise the day</h3><p>Start with the records that carry the most follow-up.</p></div>
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Dashboard</span></div>
+          <img class="shot tall" src="screenshots/dashboard.png" alt="Dashboard screenshot">
+          <div class="screen-tags">
+            <span class="tag coral">Active alerts</span>
+            <span class="tag amber">Open tasks</span>
+            <span class="tag teal">Expiring training</span>
+            <span class="tag violet">SOP reviews due</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="two">
+        <div>
+          <div class="eyebrow">Training Matrix</div>
+          <h2>Know who needs what — and what is missing.</h2>
+          <p class="subhead">Role-based requirements show the training and SOPs each employee needs.</p>
+          <div class="grid three" style="margin-top:24px">
+            <div class="card benefit"><h3>Less spreadsheet matching</h3><p>Requirements are matched to roles and employees automatically.</p></div>
+            <div class="card benefit"><h3>Faster supervisor checks</h3><p>Status badges make gaps easier to scan.</p></div>
+            <div class="card benefit"><h3>Clearer training gaps</h3><p>Missing, current, expired, and expiring items are separated.</p></div>
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Training Matrix</span></div>
+          <img class="shot tall" src="screenshots/training_matrix.png" alt="Training Matrix screenshot">
+          <div class="screen-tags">
+            <span class="tag teal">Role-based requirements</span>
+            <span class="tag coral">Missing items visible</span>
+            <span class="tag amber">Quick completion tracking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="two">
+        <div>
+          <div class="eyebrow">SOP Library</div>
+          <h2>Keep SOPs controlled, readable, and linked to training.</h2>
+          <p class="subhead">Store SOP documents with version, review cycle, linked requirement, required roles, and training coverage.</p>
+          <div class="grid three" style="margin-top:24px">
+            <div class="card benefit"><h3>Current version visible</h3><p>Managers can see title, version, status, and owner together.</p></div>
+            <div class="card benefit"><h3>Review dates tracked</h3><p>Review cycles show what is current, due soon, or overdue.</p></div>
+            <div class="card benefit"><h3>Training linked to roles</h3><p>Requirements connect SOPs to the people who need them.</p></div>
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">SOP Detail</span></div>
+          <img class="shot tall" src="screenshots/sop_detail.png" alt="SOP Detail screenshot">
+          <div class="screen-tags">
+            <span class="tag teal">Current version</span>
+            <span class="tag amber">Review cycle</span>
+            <span class="tag violet">Linked training requirement</span>
+            <span class="tag coral">Required roles</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="two">
+        <div>
+          <div class="eyebrow">Tasks & checks</div>
+          <h2>Turn recurring checks into trackable work.</h2>
+          <p class="subhead">Routine inspections and checks become scheduled actions with due dates, completion records, and evidence.</p>
+          <div class="grid three" style="margin-top:24px">
+            <div class="card benefit"><h3>Reduce memory-based checks</h3><p>Recurring actions have visible due dates and owners.</p></div>
+            <div class="card benefit"><h3>Keep proof with the task</h3><p>Completion notes and evidence stay with the record.</p></div>
+            <div class="card benefit"><h3>Export history when needed</h3><p>Task records can be included in local reports.</p></div>
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Tasks</span></div>
+          <img class="shot tall" src="screenshots/tasks.png" alt="Tasks screenshot">
+          <div class="screen-tags">
+            <span class="tag teal">Recurring checks</span>
+            <span class="tag amber">Due dates</span>
+            <span class="tag violet">Evidence attached</span>
+            <span class="tag coral">Exportable history</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="two">
+        <div>
+          <div class="eyebrow">Incidents & evidence</div>
+          <h2>Capture incidents, corrective actions, and evidence in one workflow.</h2>
+          <p class="subhead">Record what happened, who was involved, what action was taken, and which evidence supports the report.</p>
+          <div class="grid three" style="margin-top:24px">
+            <div class="card benefit"><h3>Faster follow-up</h3><p>Corrective action is recorded with owner, due date, and status.</p></div>
+            <div class="card benefit"><h3>Cleaner evidence</h3><p>Files stay attached to the incident record.</p></div>
+            <div class="card benefit"><h3>Less report-building later</h3><p>Reports are built from the work already recorded.</p></div>
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Incident Detail</span></div>
+          <img class="shot tall" src="screenshots/incident_detail.png" alt="Incident Detail screenshot">
+          <div class="screen-tags">
+            <span class="tag teal">People involved</span>
+            <span class="tag amber">Corrective action</span>
+            <span class="tag violet">Evidence files</span>
+            <span class="tag coral">Full report export</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="two">
+        <div>
+          <div class="eyebrow">Local control</div>
+          <h2>Local-only control, with app lock and audit trail.</h2>
+          <p class="subhead">OpsVault runs from the Windows desktop and stores records locally, with backups and export files under the user’s control.</p>
+          <div class="grid three" style="margin-top:24px">
+            <div class="card benefit"><h3>No cloud account required</h3><p>No server setup or IT project required to get started.</p></div>
+            <div class="card benefit"><h3>Optional App Lock</h3><p>Helps prevent casual access through the app.</p></div>
+            <div class="card benefit"><h3>Audit history</h3><p>Key actions can be reviewed and exported.</p></div>
+          </div>
+          <p class="small" style="margin-top:18px">App Lock helps prevent casual access through the app. Windows account security and safe backup storage remain important.</p>
+        </div>
+        <div class="grid" style="gap:16px">
+          <div class="screen-card">
+            <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Security & Backups</span></div>
+            <img class="shot mid" src="screenshots/security_backup.png" alt="Security and backup settings screenshot">
+            <div class="screen-tags"><span class="tag teal">App Lock</span><span class="tag amber">Local backups</span></div>
+          </div>
+          <div class="screen-card">
+            <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Audit Log</span></div>
+            <img class="shot short" src="screenshots/audit_log.png" alt="Audit Log screenshot">
+            <div class="screen-tags"><span class="tag violet">Audit Log</span><span class="tag teal">No cloud account required</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <div class="eyebrow"><img src="assets/opsvault_logo.svg" alt=""> OpsVault</div>
+        <h2>Less chasing. Fewer missed actions. Faster audit preparation.</h2>
+        <p class="lead">OpsVault helps warehouse teams keep daily compliance records organised, visible, and ready to evidence.</p>
+        <div class="grid five" style="margin-top:42px">
+          <div class="card closing-card"><span class="tag teal">Track</span><h3>Requirements</h3><p class="small">Know what each role needs.</p></div>
+          <div class="card closing-card"><span class="tag coral">See</span><h3>Overdue work</h3><p class="small">Prioritise the right follow-up.</p></div>
+          <div class="card closing-card"><span class="tag amber">Keep</span><h3>Evidence attached</h3><p class="small">Store files with the record.</p></div>
+          <div class="card closing-card"><span class="tag violet">Export</span><h3>Reports</h3><p class="small">Use records already captured.</p></div>
+          <div class="card closing-card"><span class="tag teal">Back up</span><h3>Locally</h3><p class="small">Keep control of the folder.</p></div>
+        </div>
+      </div>
+      <div class="footer-contact">Eugen C. Baboi · eugenc33@gmail.com</div>
+    </section>
+  </main>
+
+  <div class="nav" aria-label="Presentation navigation">
+    <button id="prev" type="button">Prev</button>
+    <div class="counter"><span id="current">1</span>/<span id="total">10</span></div>
+    <button id="next" type="button">Next</button>
+  </div>
+  <div class="progress"><span id="progress"></span></div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let index = 0;
+    const current = document.getElementById('current');
+    const total = document.getElementById('total');
+    const progress = document.getElementById('progress');
+    total.textContent = slides.length;
+
+    function show(nextIndex) {
+      index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      current.textContent = index + 1;
+      progress.style.width = (((index + 1) / slides.length) * 100) + '%';
+      history.replaceState(null, '', '#slide-' + (index + 1));
+    }
+
+    function next() { show(index + 1); }
+    function prev() { show(index - 1); }
+
+    document.getElementById('next').addEventListener('click', next);
+    document.getElementById('prev').addEventListener('click', prev);
+    document.addEventListener('keydown', (event) => {
+      if (['ArrowRight', ' ', 'PageDown'].includes(event.key)) { event.preventDefault(); next(); }
+      if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); prev(); }
+      if (event.key.toLowerCase() === 'f') {
+        const root = document.documentElement;
+        if (!document.fullscreenElement && root.requestFullscreen) root.requestFullscreen();
+      }
+    });
+    document.getElementById('deck').addEventListener('click', (event) => {
+      if (!event.target.closest('button,a')) next();
+    });
+    document.querySelectorAll('img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const fallback = document.createElement('div');
+        fallback.className = 'card';
+        fallback.innerHTML = '<h3>Screenshot placeholder</h3><p class="small">' + img.getAttribute('src') + '</p>';
+        img.replaceWith(fallback);
+      });
+    });
+    const match = location.hash.match(/slide-(\d+)/);
+    show(match ? Number(match[1]) - 1 : 0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+OpsVault Presenter Notes
+5-7 minute demo guide
+
+Slide 1 - OpsVault
+Speaking points:
+- Introduce OpsVault as a local Windows app for warehouse compliance records.
+- Position it as a practical way to bring SOPs, training, tasks, incidents, evidence, alerts, backups, and audit history into one place.
+- Keep the promise grounded: OpsVault helps organise and evidence daily compliance activity.
+Main business benefit:
+- Less spreadsheet chasing and a clearer starting point for managers.
+Point at:
+- Dashboard screenshot, then the Local-only, Evidence-ready, and Audit-friendly badges.
+
+Slide 2 - Scattered records waste time.
+Speaking points:
+- Most warehouse teams already have the records, but they are often split across spreadsheets, folders, emails, and phones.
+- That makes every check slower than it should be.
+- The cost is usually time: chasing dates, rebuilding reports, and finding evidence later.
+Main business benefit:
+- Saves admin time by reducing the amount of searching and rebuilding.
+Point at:
+- The four pain cards, especially Training dates in spreadsheets and Evidence stuck in emails or phones.
+
+Slide 3 - One practical workspace for warehouse compliance activity.
+Speaking points:
+- Walk through the flow: employees connect to role requirements, requirements feed the Training Matrix, and SOPs connect into tasks and incidents.
+- Explain that evidence, alerts, exports, and backups support the daily record trail.
+- This is designed as a practical workspace, not a large rollout project.
+Main business benefit:
+- Gives managers one connected place to work from instead of separate lists and folders.
+Point at:
+- The module map from Employees to Requirements to Training Matrix, then Alerts, Exports & Backups.
+
+Slide 4 - See what needs attention first.
+Speaking points:
+- The dashboard answers the manager question: what should I look at today?
+- It brings together overdue tasks, expiring training, SOP reviews, and open incidents.
+- This helps supervisors prioritise follow-up instead of hunting through records.
+Main business benefit:
+- Fewer missed actions and faster daily prioritisation.
+Point at:
+- Dashboard screenshot callouts: Active alerts, Open tasks, Expiring training, and SOP reviews due.
+
+Slide 5 - Know who needs what - and what is missing.
+Speaking points:
+- The Training Matrix is role-based, so employees show the items relevant to their role.
+- Supervisors can quickly see current, missing, expired, or expiring items.
+- This reduces manual matching between staff lists, SOPs, and training spreadsheets.
+Main business benefit:
+- Faster supervisor checks and clearer training gaps.
+Point at:
+- Training Matrix screenshot, especially the status badges and Missing items visible callout.
+
+Slide 6 - Keep SOPs controlled, readable, and linked to training.
+Speaking points:
+- SOPs are treated as controlled records, not just files in a folder.
+- The app tracks version, owner, review cycle, attached document, linked requirement, and required roles.
+- This helps managers see which SOP is current and who needs training against it.
+Main business benefit:
+- Less confusion around SOP versions, review dates, and who needs to read or complete them.
+Point at:
+- SOP Detail screenshot and the callouts for Current version, Review cycle, Linked training requirement, and Required roles.
+
+Slide 7 - Turn recurring checks into trackable work.
+Speaking points:
+- Routine checks become scheduled actions with due dates, completion records, and evidence.
+- Completion notes and files stay with the task rather than sitting separately.
+- Task history can be exported when managers need to show what was done.
+Main business benefit:
+- Reduces memory-based checks and keeps proof with the action.
+Point at:
+- Tasks screenshot and the Recurring checks, Due dates, Evidence attached, and Exportable history callouts.
+
+Slide 8 - Capture incidents, corrective actions, and evidence in one workflow.
+Speaking points:
+- Incident records can include what happened, who was involved, corrective action, and supporting files.
+- Evidence stays attached to the incident record.
+- Full reports are built from the work already recorded, which reduces report-building later.
+Main business benefit:
+- Faster incident follow-up and cleaner evidence organisation.
+Point at:
+- Incident Detail screenshot, especially People involved, Corrective action, Evidence files, and Full report export.
+
+Slide 9 - Local-only control, with app lock and audit trail.
+Speaking points:
+- OpsVault runs locally from the Windows desktop and stores records under the user's control.
+- There is no cloud account or server setup required.
+- App Lock helps prevent casual access through the app, while Windows account security and safe backup storage still matter.
+Main business benefit:
+- Local control with practical safeguards, backups, exports, and audit history.
+Point at:
+- Security & Backups screenshot, then the Audit Log screenshot and Local backups callout.
+
+Slide 10 - Less chasing. Fewer missed actions. Faster audit preparation.
+Speaking points:
+- Bring the story back to the daily benefit: track requirements, see overdue work, keep evidence attached, export reports, and back up locally.
+- OpsVault helps warehouse teams stay organised and ready to evidence their records.
+- Close by asking which spreadsheet chase or folder search they would want to replace first.
+Main business benefit:
+- Faster audit preparation and less admin friction in day-to-day compliance work.
+Point at:
+- The five closing cards: Requirements, Overdue work, Evidence attached, Reports, and Locally.

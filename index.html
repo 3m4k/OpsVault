@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsVault</title>
+  <style>
+    :root {
+      --page: #111923;
+      --panel: #1f2b38;
+      --panel-soft: #243140;
+      --line: rgba(255,255,255,.15);
+      --text: #f4f7fb;
+      --body: #d2dbe7;
+      --muted: #9ca9ba;
+      --teal: #2dd4bf;
+      --amber: #f59e0b;
+      --coral: #fb7185;
+      --violet: #8b5cf6;
+      --shadow: 0 30px 90px rgba(0,0,0,.42);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(45,212,191,.18), transparent 30%),
+        radial-gradient(circle at 86% 14%, rgba(139,92,246,.16), transparent 31%),
+        linear-gradient(135deg, #131d28 0%, #172231 50%, #111923 100%);
+    }
+    main {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 36px;
+    }
+    .shell {
+      width: min(1180px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 42px;
+      background: linear-gradient(180deg, rgba(36,49,64,.78), rgba(23,33,45,.97));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .shell::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      bottom: -150px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,212,191,.14), transparent 66%);
+      pointer-events: none;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+    .brand img { width: 46px; height: 46px; }
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .nav-link {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 13px;
+      color: var(--body);
+      background: rgba(255,255,255,.045);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 40px;
+      align-items: center;
+      margin-top: 54px;
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(48px, 6vw, 82px);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+    .description {
+      margin: 22px 0 0;
+      max-width: 700px;
+      color: var(--body);
+      font-size: 22px;
+      line-height: 1.4;
+    }
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 950;
+      border: 1px solid var(--line);
+    }
+    .primary {
+      background: var(--teal);
+      color: #07131a;
+      border-color: rgba(45,212,191,.55);
+      box-shadow: 0 0 34px rgba(45,212,191,.28);
+    }
+    .secondary {
+      background: rgba(255,255,255,.065);
+      color: var(--text);
+    }
+    .screen {
+      border-radius: 30px;
+      padding: 13px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: linear-gradient(135deg, rgba(45,212,191,.29), rgba(139,92,246,.20));
+      box-shadow: var(--shadow);
+    }
+    .bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 18px 18px 9px 9px;
+      background: rgba(15,23,34,.94);
+      border: 1px solid rgba(255,255,255,.09);
+      border-bottom: none;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); opacity: .78; }
+    .dot:nth-child(2) { background: var(--amber); }
+    .dot:nth-child(3) { background: var(--coral); }
+    .caption {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .shot {
+      display: block;
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      object-position: top left;
+      border-radius: 10px 10px 20px 20px;
+      border: 1px solid rgba(255,255,255,.15);
+      filter: brightness(1.08) contrast(1.05);
+      background: #111827;
+    }
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 34px;
+      position: relative;
+      z-index: 1;
+    }
+    .card {
+      min-height: 150px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(36,49,64,.98), rgba(29,39,51,.96));
+      box-shadow: 0 18px 46px rgba(0,0,0,.22);
+    }
+    .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: #07131a;
+      background: var(--teal);
+      font-size: 13px;
+      font-weight: 950;
+      margin-bottom: 14px;
+    }
+    .icon.amber { background: var(--amber); }
+    .icon.coral { background: var(--coral); }
+    h2 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.14;
+    }
+    .card p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.42;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    footer strong { color: var(--text); }
+    @media (max-width: 900px) {
+      main { padding: 0; }
+      .shell { min-height: 100vh; border-radius: 0; padding: 28px; }
+      header, .hero, footer { display: block; }
+      nav { justify-content: flex-start; margin-top: 18px; }
+      .hero { margin-top: 38px; }
+      .screen { margin-top: 30px; }
+      .shot { height: auto; }
+      .benefits { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="shell">
+      <header>
+        <a class="brand" href="index.html" aria-label="OpsVault home">
+          <img src="animated-assets/opsvault_mark.svg" alt="">
+          <span>OpsVault</span>
+        </a>
+        <nav aria-label="Page navigation">
+          <a class="nav-link" href="animated.html">90-second overview</a>
+          <a class="nav-link" href="presentation.html">Full presentation</a>
+        </nav>
+      </header>
+
+      <div class="hero">
+        <div>
+          <h1>Warehouse compliance records, without spreadsheet chaos.</h1>
+          <p class="description">OpsVault helps small warehouse teams organise SOPs, role-based training, recurring tasks, incidents, evidence, alerts, exports, backups, and audit history in one local Windows app.</p>
+          <div class="actions">
+            <a class="button primary" href="animated.html">Watch 90-second overview</a>
+            <a class="button secondary" href="presentation.html">View full presentation</a>
+          </div>
+        </div>
+
+        <div class="screen" aria-label="OpsVault dashboard preview">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Dashboard preview</span></div>
+          <img class="shot" src="screenshots/dashboard.png" alt="OpsVault dashboard screenshot">
+        </div>
+      </div>
+
+      <div class="benefits">
+        <article class="card">
+          <div class="icon">01</div>
+          <h2>Reduce admin chasing</h2>
+          <p>Bring training, SOPs, tasks, incidents, and evidence into a clearer record trail.</p>
+        </article>
+        <article class="card">
+          <div class="icon amber">02</div>
+          <h2>Spot missed actions sooner</h2>
+          <p>Use alerts and dashboards to see overdue checks, expiring items, and open follow-up.</p>
+        </article>
+        <article class="card">
+          <div class="icon coral">03</div>
+          <h2>Keep evidence with the record</h2>
+          <p>Attach documents, notes, and files to the record they support for faster reporting.</p>
+        </article>
+      </div>
+
+      <footer>
+        <span><strong>Contact:</strong> Eugen C. Baboi / eugenc33@gmail.com</span>
+        <span>Local-only desktop compliance tracker for warehouse teams.</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

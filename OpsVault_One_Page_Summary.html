@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsVault One Page Summary</title>
+  <style>
+    :root { --bg:#0c1117; --panel:#171d23; --line:rgba(238,242,247,.13); --text:#eef2f7; --muted:#9ca3af; --teal:#2dd4bf; --amber:#f59e0b; --coral:#fb7185; --violet:#8b5cf6; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI", Arial, sans-serif; }
+    main { max-width:1120px; margin:0 auto; padding:42px; }
+    .hero { border:1px solid var(--line); border-radius:28px; padding:34px; background:linear-gradient(180deg,#171d23,#111827); }
+    img { width:46px; height:46px; vertical-align:middle; margin-right:12px; }
+    h1 { font-size:58px; margin:18px 0 8px; letter-spacing:-.04em; }
+    h2 { font-size:26px; margin:0 0 16px; }
+    p, li { color:var(--muted); font-size:18px; line-height:1.5; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:22px; }
+    .card { border:1px solid var(--line); border-radius:20px; padding:22px; background:#171d23; }
+    .badge { display:inline-block; border-radius:999px; padding:7px 10px; border:1px solid rgba(45,212,191,.35); color:var(--teal); font-weight:800; font-size:13px; text-transform:uppercase; }
+    footer { margin-top:24px; color:var(--muted); }
+    @media print { body { background:white; color:#111827; } .hero,.card { background:white; } p,li,footer { color:#374151; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div><img src="assets/opsvault_logo.svg" alt=""> <span class="badge">Local Windows app</span></div>
+      <h1>OpsVault</h1>
+      <p>Warehouse compliance records, without spreadsheet chaos. OpsVault helps small warehouse teams track training, SOPs, tasks, incidents, evidence, and overdue actions in one local app.</p>
+    </section>
+    <section class="grid">
+      <div class="card"><h2>Who it is for</h2><p>Small to medium warehouse operators, fulfilment centres, 3PLs, distribution depots, and operations or compliance managers.</p></div>
+      <div class="card"><h2>What it helps track</h2><p>Employees, role-based training requirements, SOPs, recurring compliance tasks, incidents, corrective actions, evidence files, alerts, backups, and audit log activity.</p></div>
+      <div class="card"><h2>Key benefits</h2><ul><li>Reduce admin chasing</li><li>Spot overdue actions</li><li>Keep evidence attached</li><li>Prepare reports faster</li><li>Work offline</li></ul></div>
+      <div class="card"><h2>Local control</h2><p>No cloud account or server setup required. Optional App Lock helps prevent casual access through the app. Backups and Windows account security remain important.</p></div>
+    </section>
+    <footer>Created by Eugen C. Baboi · eugenc33@gmail.com</footer>
+  </main>
+</body>
+</html>

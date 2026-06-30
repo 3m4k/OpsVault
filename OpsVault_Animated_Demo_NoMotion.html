@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsVault No-Motion Demo</title>
+  <style>
+    :root {
+      --page: #111923;
+      --slide: #17212d;
+      --panel: #202d3a;
+      --line: rgba(255,255,255,.15);
+      --text: #f4f7fb;
+      --body: #d2dbe7;
+      --muted: #9ca9ba;
+      --teal: #2dd4bf;
+      --amber: #f59e0b;
+      --coral: #fb7185;
+      --violet: #8b5cf6;
+      --shadow: 0 26px 70px rgba(0,0,0,.38);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(45,212,191,.16), transparent 30%),
+        radial-gradient(circle at 88% 10%, rgba(139,92,246,.14), transparent 32%),
+        linear-gradient(135deg, #131d28, #172231 50%, #111923);
+    }
+    main { max-width: 1280px; margin: 0 auto; padding: 28px; }
+    .scene {
+      min-height: 720px;
+      margin: 0 0 28px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 34px;
+      align-items: center;
+      padding: 52px;
+      border-radius: 32px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(36,49,64,.72), rgba(23,33,45,.97));
+      box-shadow: var(--shadow);
+    }
+    .scene.full { grid-template-columns: 1fr; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; color: #bdc9d8; font-size: 14px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow img { width: 38px; height: 38px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(68px, 9vw, 122px); line-height: .94; letter-spacing: -.055em; }
+    h2 { font-size: clamp(38px, 5vw, 62px); line-height: 1.03; letter-spacing: -.04em; }
+    h3 { font-size: 22px; line-height: 1.14; }
+    p { color: var(--body); font-size: 22px; line-height: 1.36; }
+    .lead { margin-top: 17px; max-width: 850px; font-size: 25px; color: #e3ebf5; }
+    .small { color: var(--muted); font-size: 16px; line-height: 1.42; }
+    .grid { display: grid; gap: 18px; }
+    .three { grid-template-columns: repeat(3,1fr); }
+    .four { grid-template-columns: repeat(4,1fr); }
+    .five { grid-template-columns: repeat(5,1fr); }
+    .card { border: 1px solid var(--line); border-radius: 24px; padding: 22px; background: linear-gradient(180deg, rgba(36,49,64,.98), rgba(29,39,51,.96)); box-shadow: 0 18px 46px rgba(0,0,0,.22); }
+    .card p { margin-top: 8px; font-size: 16px; color: var(--muted); }
+    .tag { display: inline-flex; width: fit-content; border-radius: 999px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: #e9f0f8; font-size: 14px; font-weight: 850; white-space: nowrap; }
+    .tag.teal { color: var(--teal); border-color: rgba(45,212,191,.40); background: rgba(45,212,191,.12); }
+    .tag.amber { color: var(--amber); border-color: rgba(245,158,11,.40); background: rgba(245,158,11,.12); }
+    .tag.coral { color: var(--coral); border-color: rgba(251,113,133,.40); background: rgba(251,113,133,.12); }
+    .tag.violet { color: #c4b5fd; border-color: rgba(139,92,246,.42); background: rgba(139,92,246,.13); }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+    .screen { padding: 13px; border-radius: 30px; border: 1px solid rgba(255,255,255,.22); background: linear-gradient(135deg, rgba(45,212,191,.29), rgba(139,92,246,.20)); box-shadow: var(--shadow); }
+    .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 18px 18px 9px 9px; background: rgba(15,23,34,.94); border: 1px solid rgba(255,255,255,.09); border-bottom: none; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); opacity: .76; }
+    .dot:nth-child(2) { background: var(--amber); }
+    .dot:nth-child(3) { background: var(--coral); }
+    .caption { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+    .shot { display: block; width: 100%; height: 470px; object-fit: cover; object-position: top left; border-radius: 10px 10px 20px 20px; border: 1px solid rgba(255,255,255,.15); filter: brightness(1.08) contrast(1.05); background: #111827; }
+    .security-stack { display: grid; gap: 16px; }
+    .security-stack .shot { height: 250px; }
+    .footer { color: var(--muted); font-size: 17px; margin-top: 28px; }
+    .cta { display: inline-flex; margin-top: 24px; border-radius: 999px; padding: 13px 20px; background: var(--teal); color: #07131a; font-weight: 950; }
+    @media (max-width: 900px) { main { padding: 0; } .scene { grid-template-columns: 1fr; border-radius: 0; min-height: auto; padding: 34px 24px; } .three,.four,.five { grid-template-columns: 1fr; } .shot,.security-stack .shot { height: auto; } }
+    @media print { body { background: #fff; } .scene { page-break-after: always; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="scene">
+      <div><div class="eyebrow"><img src="animated-assets/opsvault_mark.svg" alt=""> Warehouse compliance tracker</div><h1>OpsVault</h1><p class="lead">Warehouse compliance records, without spreadsheet chaos.</p><p class="lead">Track SOPs, training, tasks, incidents, evidence, alerts, backups, and audit history in one local-only Windows app.</p><div class="tags"><span class="tag teal">Local-only</span><span class="tag amber">Evidence-ready</span><span class="tag violet">Audit-friendly</span></div></div>
+      <div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Operations Dashboard</span></div><img class="shot" src="screenshots/dashboard.png" alt="Dashboard"></div>
+    </section>
+
+    <section class="scene full">
+      <div><div class="eyebrow">The everyday problem</div><h2>Scattered records waste time.</h2><p class="lead">When records are scattered, every check takes longer than it should.</p></div>
+      <div class="grid four"><div class="card"><h3>Training dates in spreadsheets</h3><p>Supervisors spend time checking columns instead of closing gaps.</p></div><div class="card"><h3>SOPs buried in folders</h3><p>Current versions and review dates are hard to prove quickly.</p></div><div class="card"><h3>Evidence stuck in emails or phones</h3><p>Photos, notes, and documents drift away from the record.</p></div><div class="card"><h3>Incidents rebuilt manually</h3><p>Reports take longer when details and evidence are gathered later.</p></div></div>
+    </section>
+
+    <section class="scene"><div><div class="eyebrow">Dashboard visibility</div><h2>See what needs attention first.</h2><p class="lead">Less time hunting for issues. More time fixing them.</p></div><div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Dashboard</span></div><img class="shot" src="screenshots/dashboard.png" alt="Dashboard"><div class="tags"><span class="tag coral">Active alerts</span><span class="tag amber">Open tasks</span><span class="tag teal">Expiring training</span><span class="tag violet">SOP reviews due</span></div></div></section>
+
+    <section class="scene"><div><div class="eyebrow">Training Matrix</div><h2>Know who needs what.</h2><p class="lead">Role-based requirements show the training and SOPs each employee needs.</p><div class="grid three" style="margin-top:24px"><div class="card"><h3>Less spreadsheet matching</h3><p>Requirements connect to roles.</p></div><div class="card"><h3>Faster supervisor checks</h3><p>Status badges make gaps easier to scan.</p></div><div class="card"><h3>Clearer training gaps</h3><p>Missing items are visible sooner.</p></div></div></div><div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Training Matrix</span></div><img class="shot" src="screenshots/training_matrix.png" alt="Training Matrix"><div class="tags"><span class="tag teal">Role-based requirements</span><span class="tag coral">Missing items visible</span><span class="tag amber">Quick completion tracking</span></div></div></section>
+
+    <section class="scene"><div><div class="eyebrow">SOP Library</div><h2>Keep SOPs controlled and readable.</h2><p class="lead">No more guessing which SOP version is current or who needs to read it.</p></div><div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">SOP Detail</span></div><img class="shot" src="screenshots/sop_detail.png" alt="SOP Detail"><div class="tags"><span class="tag teal">Current version</span><span class="tag amber">Review cycle</span><span class="tag violet">Linked training requirement</span><span class="tag coral">Required roles</span></div></div></section>
+
+    <section class="scene"><div><div class="eyebrow">Tasks & Evidence</div><h2>Turn recurring checks into trackable work.</h2><p class="lead">Routine checks stop relying on memory, paper, or scattered messages.</p></div><div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Tasks</span></div><img class="shot" src="screenshots/tasks.png" alt="Tasks"><div class="tags"><span class="tag teal">Recurring checks</span><span class="tag amber">Due dates</span><span class="tag violet">Evidence attached</span><span class="tag coral">Exportable history</span></div></div></section>
+
+    <section class="scene"><div><div class="eyebrow">Incidents & Reports</div><h2>Capture incidents from report to closure.</h2><p class="lead">Faster follow-up. Cleaner evidence. Less report-building later.</p></div><div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Incident Detail</span></div><img class="shot" src="screenshots/incident_detail.png" alt="Incident Detail"><div class="tags"><span class="tag teal">People involved</span><span class="tag amber">Corrective action</span><span class="tag violet">Evidence files</span><span class="tag coral">Full report export</span></div></div></section>
+
+    <section class="scene"><div><div class="eyebrow">Local-only control</div><h2>Local-only control.</h2><p class="lead">OpsVault runs from the Windows desktop and stores records locally, with backups and export files under the user’s control.</p><div class="grid three" style="margin-top:24px"><div class="card"><h3>No cloud account required</h3><p>No server setup to get started.</p></div><div class="card"><h3>Optional App Lock</h3><p>Helps prevent casual access through the app.</p></div><div class="card"><h3>Audit history</h3><p>Key actions can be reviewed and exported.</p></div></div><p class="small" style="margin-top:18px">App Lock helps prevent casual access through the app. Windows account security and safe backup storage remain important.</p></div><div class="security-stack"><div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Security & Backups</span></div><img class="shot" src="screenshots/security_backup.png" alt="Security and backups"><div class="tags"><span class="tag teal">App Lock</span><span class="tag amber">Local backups</span></div></div><div class="screen"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="caption">Audit Log</span></div><img class="shot" src="screenshots/audit_log.png" alt="Audit Log"><div class="tags"><span class="tag violet">Audit history</span><span class="tag teal">Local records</span></div></div></div></section>
+
+    <section class="scene full"><div><div class="eyebrow"><img src="animated-assets/opsvault_mark.svg" alt=""> OpsVault</div><h2>Less chasing. Fewer missed actions. Faster audit preparation.</h2><p class="lead">OpsVault helps warehouse teams keep daily compliance records organised, visible, and ready to evidence.</p><span class="cta">Request a demo</span></div><div class="grid five" style="margin-top:30px"><div class="card"><span class="tag teal">Track</span><h3>Requirements</h3><p>Know what each role needs.</p></div><div class="card"><span class="tag coral">See</span><h3>Overdue work</h3><p>Prioritise follow-up.</p></div><div class="card"><span class="tag amber">Keep</span><h3>Evidence attached</h3><p>Store files with the record.</p></div><div class="card"><span class="tag violet">Export</span><h3>Reports</h3><p>Use captured records.</p></div><div class="card"><span class="tag teal">Back up</span><h3>Locally</h3><p>Keep control of the folder.</p></div></div><div class="footer">Eugen C. Baboi · eugenc33@gmail.com</div></section>
+  </main>
+</body>
+</html>

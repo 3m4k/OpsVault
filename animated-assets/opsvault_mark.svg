@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="OpsVault mark">
+  <defs>
+    <linearGradient id="teal" x1="40" y1="30" x2="218" y2="226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="#111827"/>
+  <path d="M128 42 195 68v56c0 47-28 76-67 92-39-16-67-45-67-92V68l67-26Z" fill="#172331" stroke="url(#teal)" stroke-width="12" stroke-linejoin="round"/>
+  <rect x="88" y="112" width="80" height="58" rx="14" fill="none" stroke="#2dd4bf" stroke-width="12"/>
+  <path d="M106 112V94c0-18 10-32 22-32s22 14 22 32v18" fill="none" stroke="#2dd4bf" stroke-width="12" stroke-linecap="round"/>
+  <path d="m108 144 15 15 30-34" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
